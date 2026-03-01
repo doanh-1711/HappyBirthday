@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nàng Thơ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --pink: #ff85a2; --yellow: #ffeb3b; --light-pink: #fff0f5; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; font-family: 'Quicksand', sans-serif; background-color: var(--light-pink); overflow: hidden; }
+
+        /* --- MÀN HÌNH NHẬP PASS --- */
+        #pass-screen { position: fixed; inset: 0; background: var(--light-pink); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; transition: 0.8s; }
+        .pass-input { width: 250px; height: 60px; background: white; border-radius: 15px; border: 3px solid var(--pink); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; color: var(--pink); margin-bottom: 20px; }
+        .keypad { display: grid; grid-template-columns: repeat(3, 75px); gap: 15px; }
+        .key { width: 75px; height: 75px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .key:active { transform: scale(0.9); background: var(--pink); color: white; }
+
+        /* --- GIAO DIỆN CHÍNH --- */
+        .full-page { width: 100vw; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: absolute; transition: 0.8s; opacity: 0; pointer-events: none; text-align: center; }
+        .full-page.active { opacity: 1; pointer-events: auto; }
+
+        .hb-title { font-family: 'Pacifico', cursive; font-size: 2.5rem; color: var(--yellow); text-shadow: 3px 3px 0px #000; margin: 0; padding: 0 20px; line-height: 1.4; }
+        .avatar-circle { width: 220px; height: 220px; border-radius: 50%; border: 8px solid white; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .tag-name { background: var(--yellow); padding: 5px 25px; border-radius: 15px; border: 2px solid #333; font-weight: 700; margin-top: -20px; position: relative; }
+
+        .envelope { background: white; padding: 40px; border-radius: 10px; border-left: 12px solid var(--pink); text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.05); max-width: 80%; }
+        .btn-custom { background: var(--yellow); color: #333; padding: 12px 35px; border-radius: 25px; border: 2px solid #333; font-weight: 700; cursor: pointer; margin-top: 30px; font-size: 1.1rem; box-shadow: 4px 4px 0px #333; transition: 0.2s; }
+        .btn-custom:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #333; }
+
+        .float-box { display: flex; flex-direction: column; align-items: center; animation: floatAnim 4s ease-in-out infinite; }
+        .balloon { width: 90px; height: 110px; background: var(--pink); border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%; position: relative; }
+        .balloon::after { content: ""; position: absolute; bottom: -15px; left: 50%; width: 2px; height: 120px; background: #bbb; }
+        .photo { width: 300px; border: 10px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.15); transform: rotate(-2deg); }
+
+        @keyframes floatAnim { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-25px) rotate(1deg); } }
+        
+        .sakura { position: absolute; top: -10%; background: #ffd1dc; border-radius: 100% 0 100% 0; opacity: 0.7; pointer-events: none; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(720deg); left: 110%; } }
+    </style>
+</head>
+<body>
+
+    <div id="pass-screen">
+        <div style="color:var(--pink); font-weight:700; margin-bottom:15px; font-size: 1.4rem;">NHẬP PASS ĐI NÀNG THƠ ♥</div>
+        <div class="pass-input" id="pass-display"></div>
+        <div class="keypad">
+            <div class="key" onclick="press(1)">1</div><div class="key" onclick="press(2)">2</div><div class="key" onclick="press(3)">3</div>
+            <div class="key" onclick="press(4)">4</div><div class="key" onclick="press(5)">5</div><div class="key" onclick="press(6)">6</div>
+            <div class="key" onclick="press(7)">7</div><div class="key" onclick="press(8)">8</div><div class="key" onclick="press(9)">9</div>
+            <div class="key" style="background:#eee" onclick="clearPass()">C</div>
+            <div class="key" onclick="press(0)">0</div>
+            <div class="key" style="background:var(--pink); color:white" onclick="checkPass()">OK</div>
+        </div>
+    </div>
+
+    <div class="full-page" id="p1">
+        <h1 class="hb-title">Happy Birthday tuổi 21 bùng nổ nha Nàng 🍓</h1>
+        <div style="background:var(--yellow); padding:5px 20px; border-radius:15px; border:2px solid #333; font-weight:700; margin: 15px 0;">03 - 03 - 2005</div>
+        <div style="position:relative; margin: 20px 0;">
+            <img src="anh1.png" class="avatar-circle">
+        </div>
+        <div class="tag-name">Nàng Thơ</div>
+        <button class="btn-custom" onclick="go(2)">Mở thư 💌</button>
+    </div>
+
+    <div class="full-page" id="p2">
+        <div class="envelope">
+            <p style="color: var(--pink); font-weight: 700; font-size: 1.6rem; margin:0;">Gửi Nàng Thơ,</p>
+            <p style="font-size: 1.3rem; line-height: 1.8; color: #5a4a4a; margin-top: 15px;">
+                Chúc mừng sinh nhật Chang! <br> 
+                Mong Chang tuổi mới càng xinh đẹp, có nhiều con A+, <br>
+                và sẽ gặp được người có thể làm cho Chang vui. <br> 
+                Sinh nhật vui vẻ nha Nàng Thơ ^-^
+            </p>
+        </div>
+        <button class="btn-custom" onclick="go(3)">Xem quà ✨</button>
+    </div>
+
+    <div class="full-page" id="p3">
+        <div class="float-box">
+            <div class="balloon"></div>
+            <img src="anh1.png" class="photo">
+        </div>
+        <button class="btn-custom" onclick="go(4)">Tiếp tục 🎈</button>
+    </div>
+
+    <div class="full-page" id="p4">
+        <div class="float-box">
+            <div class="balloon" style="background:#ffc107"></div>
+            <img src="anh2.png" class="photo" style="transform: rotate(3deg);">
+        </div>
+        <button class="btn-custom" onclick="go(5)">Sinh Nhật là hông thể thíu 🍰</button>
+    </div>
+
+    <div class="full-page" id="p5">
+        <img src="banh.png" width="380" style="filter: drop-shadow(0 0 25px #fff); border-radius: 20px;">
+        <h1 class="hb-title" style="font-size: 2.2rem; margin-top: 20px;">Happy Birthday tuổi 21 bùng nổ nha Nàng!</h1>
+        <button class="btn-custom" onclick="location.reload()">Xem lại</button>
+    </div>
+
+    <script>
+        let inputPass = "";
+        const passwords = ["03032005", "332005"];
+
+        function press(num) { if (inputPass.length < 8) { inputPass += num; document.getElementById('pass-display').innerText = inputPass; } }
+        function clearPass() { inputPass = ""; document.getElementById('pass-display').innerText = ""; }
+
+        function checkPass() {
+            if (passwords.includes(inputPass)) { 
+                document.getElementById('pass-screen').style.transform = "translateY(-100%)"; 
+                setTimeout(() => go(1), 500); 
+            } else { alert("Mật mã sai rồi Nàng Thơ ơi!"); clearPass(); }
+        }
+
+        function go(step) {
+            document.querySelectorAll('.full-page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + step).classList.add('active');
+            if(step === 5) fireConfetti();
+        }
+
+        function fireConfetti() {
+            var end = Date.now() + (6 * 1000);
+            (function frame() {
+                confetti({ particleCount: 6, angle: 60, spread: 60, origin: { x: 0 }, colors: ['#ff85a2', '#ffeb3b'] });
+                confetti({ particleCount: 6, angle: 120, spread: 60, origin: { x: 1 }, colors: ['#ff85a2', '#ffeb3b'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        setInterval(() => {
+            const s = document.createElement('div'); s.className = 'sakura';
+            s.style.width = s.style.height = Math.random() * 15 + 10 + 'px';
+            s.style.left = Math.random() * 100 + 'vw'; s.style.animationDuration = Math.random() * 3 + 5 + 's';
+            document.body.appendChild(s); setTimeout(() => s.remove(), 7000);
+        }, 350);
+    </script>
+</body>
+</html>
